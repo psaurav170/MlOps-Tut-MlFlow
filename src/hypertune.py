@@ -5,6 +5,7 @@ from sklearn.datasets import load_breast_cancer
 import pandas as pd
 import mlflow
 
+mlflow.set_tracking_uri("http://127.0.0.1:5000")
 # Load the Breast Cancer dataset
 data = load_breast_cancer()
 X = pd.DataFrame(data.data, columns=data.feature_names)
@@ -34,7 +35,7 @@ grid_search = GridSearchCV(estimator=rf, param_grid=param_grid, cv=5, n_jobs=-1,
 
 # print(best_params)
 # print(best_score)
-# # Till here
+# Till here
 
 
 mlflow.set_experiment('breast-cancer-rf-hp')
@@ -80,7 +81,7 @@ with mlflow.start_run() as parent:
     mlflow.sklearn.log_model(grid_search.best_estimator_, "random_forest")
 
     # Set tags
-    mlflow.set_tag("author", "Vikash Das")
+    mlflow.set_tag("author", "Saurav Patel")
 
     print(best_params)
     print(best_score)
